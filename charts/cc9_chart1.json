@@ -1,0 +1,159 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC9 chart 1: Malaysia new car registrations by fuel. Interactivity: clickable legend and a start-year slider.",
+ "title": {
+  "text": "Hybrids and electric cars are taking a growing share of new cars in Malaysia",
+  "subtitle": [
+   "Share of new cars registered each month, by fuel. Click a fuel in the legend to highlight it (double-click the chart to reset).",
+   "Tick the box to add petrol; drag the slider to change the start year. Source: Road Transport Department (JPJ) registrations, via data.gov.my"
+  ],
+  "anchor": "start",
+  "fontSize": 14,
+  "subtitleFontSize": 11,
+  "subtitleColor": "#555"
+ },
+ "width": 480,
+ "height": 280,
+ "config": {
+  "view": {
+   "stroke": null
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/cc9_car_fuel.csv"
+ },
+ "params": [
+  {
+   "name": "startYear",
+   "value": 2017,
+   "bind": {
+    "input": "range",
+    "min": 2017,
+    "max": 2026,
+    "step": 1,
+    "name": "Start year "
+   }
+  },
+  {
+   "name": "showPetrol",
+   "value": false,
+   "bind": {
+    "input": "checkbox",
+    "name": "Include petrol "
+   }
+  },
+  {
+   "name": "pick",
+   "select": {
+    "type": "point",
+    "fields": [
+     "fuel"
+    ]
+   },
+   "bind": "legend"
+  }
+ ],
+ "transform": [
+  {
+   "joinaggregate": [
+    {
+     "op": "sum",
+     "field": "registrations",
+     "as": "total"
+    }
+   ],
+   "groupby": [
+    "date"
+   ]
+  },
+  {
+   "filter": "datum.total > 1000"
+  },
+  {
+   "calculate": "datum.registrations / datum.total",
+   "as": "share"
+  },
+  {
+   "calculate": "year(datum.date)",
+   "as": "year"
+  },
+  {
+   "filter": "datum.year >= startYear"
+  },
+  {
+   "filter": "showPetrol || datum.fuel != 'Petrol'"
+  }
+ ],
+ "mark": {
+  "type": "line",
+  "strokeWidth": 2
+ },
+ "encoding": {
+  "x": {
+   "field": "date",
+   "type": "temporal",
+   "title": null,
+   "axis": {
+    "format": "%Y",
+    "grid": false
+   }
+  },
+  "y": {
+   "field": "share",
+   "type": "quantitative",
+   "title": "Share of new cars",
+   "axis": {
+    "format": ".0%",
+    "gridColor": "#eeeeee"
+   }
+  },
+  "color": {
+   "field": "fuel",
+   "type": "nominal",
+   "title": "Fuel (click)",
+   "scale": {
+    "domain": [
+     "Petrol",
+     "Diesel",
+     "Hybrid",
+     "Electric"
+    ],
+    "range": [
+     "#9aa5b1",
+     "#5b6b7b",
+     "#2a9d8f",
+     "#c8102e"
+    ]
+   }
+  },
+  "opacity": {
+   "condition": {
+    "param": "pick",
+    "value": 1
+   },
+   "value": 0.12
+  },
+  "tooltip": [
+   {
+    "field": "fuel",
+    "title": "Fuel"
+   },
+   {
+    "field": "date",
+    "type": "temporal",
+    "format": "%b %Y",
+    "title": "Month"
+   },
+   {
+    "field": "share",
+    "format": ".1%",
+    "title": "Share of new cars"
+   },
+   {
+    "field": "registrations",
+    "format": ",",
+    "title": "Cars registered"
+   }
+  ]
+ }
+}

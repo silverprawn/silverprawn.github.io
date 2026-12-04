@@ -1,0 +1,124 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC9 chart 2: Malaysian pump prices. Interactivity: dropdown to choose the fuel and a slider for the start year.",
+ "title": {
+  "text": {
+   "expr": "'Malaysian pump price of ' + fuelLabel[fuelPick] + ', weekly'"
+  },
+  "subtitle": [
+   "Choose a fuel from the dropdown and a start year with the slider. Ringgit per litre, Peninsular Malaysia retail price.",
+   "Source: Ministry of Finance weekly fuel prices, via data.gov.my"
+  ],
+  "anchor": "start",
+  "fontSize": 14,
+  "subtitleFontSize": 11,
+  "subtitleColor": "#555"
+ },
+ "width": 480,
+ "height": 260,
+ "config": {
+  "view": {
+   "stroke": null
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/cc9_fuel_prices.csv"
+ },
+ "params": [
+  {
+   "name": "fuelPick",
+   "value": "ron97",
+   "bind": {
+    "input": "select",
+    "options": [
+     "ron95",
+     "ron97",
+     "diesel"
+    ],
+    "labels": [
+     "RON95 petrol",
+     "RON97 petrol",
+     "Diesel"
+    ],
+    "name": "Fuel "
+   }
+  },
+  {
+   "name": "fuelLabel",
+   "value": {
+    "ron95": "RON95 petrol",
+    "ron97": "RON97 petrol",
+    "diesel": "diesel"
+   }
+  },
+  {
+   "name": "startYear2",
+   "value": 2017,
+   "bind": {
+    "input": "range",
+    "min": 2017,
+    "max": 2026,
+    "step": 1,
+    "name": "Start year "
+   }
+  }
+ ],
+ "transform": [
+  {
+   "calculate": "datum[fuelPick]",
+   "as": "price"
+  },
+  {
+   "filter": "isValid(datum.price)"
+  },
+  {
+   "calculate": "year(datum.date)",
+   "as": "year"
+  },
+  {
+   "filter": "datum.year >= startYear2"
+  }
+ ],
+ "mark": {
+  "type": "line",
+  "color": "#1f4e9c",
+  "strokeWidth": 2,
+  "interpolate": "step-after"
+ },
+ "encoding": {
+  "x": {
+   "field": "date",
+   "type": "temporal",
+   "title": null,
+   "axis": {
+    "format": "%Y",
+    "grid": false
+   }
+  },
+  "y": {
+   "field": "price",
+   "type": "quantitative",
+   "title": "RM per litre",
+   "scale": {
+    "zero": false
+   },
+   "axis": {
+    "format": ".2f",
+    "gridColor": "#eeeeee"
+   }
+  },
+  "tooltip": [
+   {
+    "field": "date",
+    "type": "temporal",
+    "format": "%d %b %Y",
+    "title": "Week"
+   },
+   {
+    "field": "price",
+    "format": ".2f",
+    "title": "RM per litre"
+   }
+  ]
+ }
+}
