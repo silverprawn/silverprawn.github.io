@@ -1,0 +1,153 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC10 advanced chart: event study of EV share around the end of the EV import tax exemption (31 Dec 2025)",
+ "title": {
+  "text": "After the EV import tax break ended, electric car sales stayed above their earlier trend",
+  "subtitle": [
+   "Electric share of new cars (%), monthly. Dashed line = linear trend fitted on Jan 2023 to Nov 2025, extended into 2026 as a simple counterfactual.",
+   "Vertical line = end of the import duty exemption for fully imported EVs (31 Dec 2025). Source: JPJ registrations, via data.gov.my"
+  ],
+  "anchor": "start",
+  "fontSize": 14,
+  "subtitleFontSize": 11,
+  "subtitleColor": "#555"
+ },
+ "width": 480,
+ "height": 280,
+ "config": {
+  "view": {
+   "stroke": null
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/cc10_event_study.csv"
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "color": "#555",
+    "strokeDash": [
+     5,
+     4
+    ],
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "x": {
+     "field": "date",
+     "type": "temporal",
+     "title": null,
+     "axis": {
+      "format": "%Y",
+      "grid": false,
+      "tickCount": 5
+     }
+    },
+    "y": {
+     "field": "trend",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "line",
+    "color": "#c8102e",
+    "strokeWidth": 2,
+    "point": {
+     "size": 18,
+     "color": "#c8102e"
+    }
+   },
+   "encoding": {
+    "x": {
+     "field": "date",
+     "type": "temporal",
+     "title": null,
+     "axis": {
+      "format": "%Y",
+      "grid": false,
+      "tickCount": 5
+     }
+    },
+    "y": {
+     "field": "ev_share",
+     "type": "quantitative",
+     "title": "Electric share of new cars (%)",
+     "axis": {
+      "gridColor": "#eeeeee"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "date",
+      "type": "temporal",
+      "format": "%b %Y",
+      "title": "Month"
+     },
+     {
+      "field": "ev_share",
+      "format": ".1f",
+      "title": "Actual (%)"
+     },
+     {
+      "field": "trend",
+      "format": ".1f",
+      "title": "Pre-2026 trend (%)"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "d": "2025-12-31",
+      "y": 11.8,
+      "t": "Tax break ends \u2192"
+     }
+    ]
+   },
+   "layer": [
+    {
+     "mark": {
+      "type": "rule",
+      "color": "#222",
+      "strokeDash": [
+       2,
+       2
+      ]
+     },
+     "encoding": {
+      "x": {
+       "field": "d",
+       "type": "temporal"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "dx": -4,
+      "fontSize": 11
+     },
+     "encoding": {
+      "x": {
+       "field": "d",
+       "type": "temporal"
+      },
+      "y": {
+       "field": "y",
+       "type": "quantitative"
+      },
+      "text": {
+       "field": "t"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

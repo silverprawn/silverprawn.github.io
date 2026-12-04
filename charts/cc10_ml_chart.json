@@ -1,0 +1,144 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "description": "CC10 machine learning: actual vs model-predicted electric share of new cars",
+ "title": {
+  "text": "A simple linear model under-predicts how fast electric car sales took off",
+  "subtitle": [
+   "Electric share of new cars (%): actual (red) and a linear regression on trend, RON97 price and a December dummy, trained on 2018\u201324 (grey dashed).",
+   "Shaded = 2025\u201326 test period the model never saw. Source: JPJ and Ministry of Finance, via data.gov.my"
+  ],
+  "anchor": "start",
+  "fontSize": 14,
+  "subtitleFontSize": 11,
+  "subtitleColor": "#555"
+ },
+ "width": 460,
+ "height": 260,
+ "config": {
+  "view": {
+   "stroke": null
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "s": "2025-01-01",
+      "e": "2026-09-01"
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "color": "#eeeeee"
+   },
+   "encoding": {
+    "x": {
+     "field": "s",
+     "type": "temporal"
+    },
+    "x2": {
+     "field": "e"
+    }
+   }
+  },
+  {
+   "data": {
+    "url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/cc10_ml_results.csv"
+   },
+   "transform": [
+    {
+     "fold": [
+      "ev_share",
+      "predicted"
+     ],
+     "as": [
+      "series",
+      "value"
+     ]
+    }
+   ],
+   "mark": {
+    "type": "line",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "x": {
+     "field": "date",
+     "type": "temporal",
+     "title": null,
+     "axis": {
+      "format": "%Y",
+      "grid": false
+     }
+    },
+    "y": {
+     "field": "value",
+     "type": "quantitative",
+     "title": "Electric share of new cars (%)",
+     "axis": {
+      "gridColor": "#eeeeee"
+     }
+    },
+    "color": {
+     "field": "series",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "ev_share",
+       "predicted"
+      ],
+      "range": [
+       "#c8102e",
+       "#777777"
+      ]
+     },
+     "legend": {
+      "title": null,
+      "orient": "top-left",
+      "labelExpr": "datum.label == 'ev_share' ? 'Actual' : 'Model prediction'"
+     }
+    },
+    "strokeDash": {
+     "field": "series",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "ev_share",
+       "predicted"
+      ],
+      "range": [
+       [
+        1,
+        0
+       ],
+       [
+        5,
+        3
+       ]
+      ]
+     },
+     "legend": null
+    },
+    "tooltip": [
+     {
+      "field": "date",
+      "type": "temporal",
+      "format": "%b %Y",
+      "title": "Month"
+     },
+     {
+      "field": "series",
+      "title": "Series"
+     },
+     {
+      "field": "value",
+      "format": ".1f",
+      "title": "%"
+     }
+    ]
+   }
+  }
+ ]
+}
