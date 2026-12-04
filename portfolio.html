@@ -153,6 +153,16 @@
   
   
   
+   <!-- ========== CC10 ========== -->
+  <h2>CC10. Advanced analysis and machine learning</h2>
+  <h3>(1) Advanced chart: event study</h3>
+  <div id="cc10_chart1"></div>
+  <h3>(2) Machine learning</h3>
+  <p>Hypothesis: Higher RON97 petrol prices are associated with a higher electric share of new car registrations in Malaysia, after allowing for a time trend</p>
+  <p>Notebook: <a href="https://colab.research.google.com/drive/153S8lI74xALyGg11RRI8IRxNrhFW5s8k?usp=sharing">Google Colab notebook (sklearn regression)</a></p>
+  <div id="cc10_chart2"></div>
+  <p>WRITE YOUR COMMENT HERE</p>
+  
   <h2>AI use</h2>
   <p>AI use. I used Claude (Anthropic) for coding and data tasks: writing and debugging the HTML, Vega-Lite chart specifications and the Python scraping notebook, and transcribing data values from the DOSM chart for CC4.</p>
   <script>
@@ -173,6 +183,8 @@
     vegaEmbed("#cc8_chart2", "charts/cc8_chart2.json");
         vegaEmbed("#cc9_chart1", "charts/cc9_chart1.json");
     vegaEmbed("#cc9_chart2", "charts/cc9_chart2.json");
+        vegaEmbed("#cc10_chart1", "charts/cc10_event_study.json");
+    vegaEmbed("#cc10_chart2", "charts/cc10_ml_chart.json");
   </script>
 </body>
 </html>
