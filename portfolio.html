@@ -143,6 +143,14 @@
   <div id="cc8_chart1"></div>
   <div id="cc8_chart2"></div>
   <p>I filtered roughly 40 million ONS price quotes to find prices for a cup of coffee in a restaurant. I grouped the coffee prices to calculate monthly percentiles and regional medians. The median more than doubled from £1.50 in 2006 to £3.29 in 2025. London had the highest regional median.</p>
+
+    <!-- ========== CC9 ========== -->
+  <h2>CC9. Two interactive charts</h2>
+  <div id="cc9_chart1"></div>
+  <div id="cc9_chart2"></div>
+  
+  
+  
   <h2>AI use</h2>
   <p>AI use. I used Claude (Anthropic) for coding and data tasks: writing and debugging the HTML, Vega-Lite chart specifications and the Python scraping notebook, and transcribing data values from the DOSM chart for CC4.</p>
   <script>
@@ -161,6 +169,8 @@
     vegaEmbed("#cc7_chart2", "charts/cc7_choropleth.json");
         vegaEmbed("#cc8_chart1", "charts/cc8_chart1.json");
     vegaEmbed("#cc8_chart2", "charts/cc8_chart2.json");
+        vegaEmbed("#cc9_chart1", "charts/cc9_chart1.json");
+    vegaEmbed("#cc9_chart2", "charts/cc9_chart2.json");
   </script>
 </body>
 </html>
