@@ -24,6 +24,7 @@
  },
  "layer": [
   {
+      "transform": [{"filter": "datum.trend > 0"}],
    "mark": {
     "type": "line",
     "color": "#555",
