@@ -44,8 +44,12 @@
   <div id="p5"></div>
   <div id="p6"></div>
 
-  <h2>Tools</h2>
-  <p>WRITE HERE</p>
+    <h2>Tools</h2>
+  <p>I used Python in Google Colab to collect, process and analyse the data, drawing on three libraries: pandas, requests and scikit-learn. After retrieving the registration data from the data.gov.my API, I reshaped it from long to wide format to calculate each fuel type’s share of new car registrations, before converting it back to long format for Vega-Lite.</p>
+  <p>Producing the brand chart required more processing. As data.gov.my publishes individual registration records in separate annual files, I used a loop to download five Parquet files containing around four million registrations. I filtered for electric cars and grouped them by month and manufacturer, reducing the dataset to just 306 rows for faster loading.</p>
+  <p>I built all charts in Vega-Lite, with interactive legends allowing readers to select individual fuel types or brands. For the event study, Vega-Lite’s regression transform automatically recalculates the pre-2026 trend each time the page loads.</p>
+  <p>For the machine learning exercise, I used four predictors: a time trend, the RON95 price paid by motorists, the RON97 price and a December dummy to account for seasonality. I standardised both the predictors and the target variable, trained the models on 2018–2024 data and tested them on 2025–2026 data. I compared linear and Ridge regression against a simple historical average.</p>
+  <p>One challenge was identifying the petrol price motorists actually faced after BUDI95 began. I therefore constructed a separate RON95 price series using the subsidised price of RM1.99 per litre for eligible motorists.</p>
 
    <h2>Conclusions</h2>
   <p>EV uptake in Malaysia continued to grow despite the expiry of the tax exemption on fully imported EVs. Registrations rose sharply in the last three months of 2025, reaching around 8,100 in December, suggesting that some buyers may have brought forward their purchases to benefit from the exemption. Between January and November 2026, the EV share of new car registrations averaged 1.7 percentage points above its earlier trend, although it fell below that trend in the last two months.</p>
