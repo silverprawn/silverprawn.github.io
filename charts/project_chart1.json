@@ -1,0 +1,50 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Electric and hybrid share of new car registrations, Malaysia, 2018–2026",
+    "subtitle": ["% of all new cars registered each month. Dashed lines mark policy changes.",
+                 "Source: Road Transport Department (JPJ) via data.gov.my API, dataset registrations_type_fuel"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 360,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "layer": [
+    {
+      "data": {"url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/project_ev_share.csv"},
+      "params": [{"name": "pick", "select": {"type": "point", "fields": ["fuel"]}, "bind": "legend"}],
+      "mark": {"type": "line", "strokeWidth": 2.5, "point": {"size": 18}},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "title": null,
+              "axis": {"format": "%Y", "tickCount": "year", "grid": false}},
+        "y": {"field": "share", "type": "quantitative", "title": "Share of new cars (%)",
+              "axis": {"gridColor": "#eeeeee"}},
+        "color": {"field": "fuel", "type": "nominal", "title": "Click to highlight",
+                  "scale": {"domain": ["Electric", "Hybrid"], "range": ["#c8102e", "#1f4e9c"]},
+                  "legend": {"orient": "top-left", "direction": "vertical"}},
+        "opacity": {"condition": {"param": "pick", "value": 1}, "value": 0.15},
+        "tooltip": [
+          {"field": "date", "type": "temporal", "format": "%b %Y", "title": "Month"},
+          {"field": "fuel", "title": "Fuel"},
+          {"field": "share", "title": "Share (%)", "format": ".1f"},
+          {"field": "total_cars", "title": "All new cars", "format": ","}
+        ]
+      }
+    },
+    {
+      "data": {"values": [
+        {"date": "2022-01-01", "label": "EV tax break starts", "dy": 0},
+        {"date": "2025-09-30", "label": "Targeted petrol subsidy (BUDI95)", "dy": 16},
+        {"date": "2025-12-31", "label": "EV import tax break ends", "dy": 32}
+      ]},
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#555"},
+         "encoding": {"x": {"field": "date", "type": "temporal"}}},
+        {"mark": {"type": "text", "align": "right", "dx": -4, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "date", "type": "temporal"},
+                      "y": {"value": 8},
+                      "yOffset": {"field": "dy", "type": "quantitative", "scale": null},
+                      "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
