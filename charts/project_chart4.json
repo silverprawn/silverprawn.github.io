@@ -1,0 +1,56 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Electric share of new cars against its pre-2026 trend",
+    "subtitle": ["Red: actual monthly EV share (%). Dashed: straight-line trend fitted on Jan 2023 to Nov 2025, then extended as a simple counterfactual.",
+                 "The trend is recalculated in the browser each time the page loads. Source: JPJ via data.gov.my API"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 340,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "data": {"url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/project_ev_share.csv",
+           "format": {"parse": {"date": "date"}}},
+  "transform": [
+    {"filter": "datum.fuel == 'Electric' && datum.date >= datetime(2022, 0, 1)"}
+  ],
+  "encoding": {
+    "x": {"field": "date", "type": "temporal", "title": null,
+          "axis": {"format": "%Y", "tickCount": "year", "grid": false}},
+    "y": {"field": "share", "type": "quantitative", "title": "Electric share of new cars (%)",
+          "axis": {"gridColor": "#eeeeee"}}
+  },
+  "layer": [
+    {
+      "data": {"values": [{"start": "2026-01-01", "end": "2026-12-01"}]},
+      "transform": [],
+      "mark": {"type": "rect", "color": "#f2f2f2"},
+      "encoding": {"x": {"field": "start", "type": "temporal"}, "x2": {"field": "end"}, "y": null}
+    },
+    {
+      "transform": [
+        {"filter": "datum.date >= datetime(2023, 0, 1) && datum.date < datetime(2025, 11, 1)"},
+        {"regression": "share", "on": "date", "extent": [1672531200000, 1796083200000]}
+      ],
+      "mark": {"type": "line", "color": "#555", "strokeDash": [6, 4], "strokeWidth": 1.8}
+    },
+    {
+      "mark": {"type": "line", "color": "#c8102e", "strokeWidth": 2.5, "point": {"size": 22, "color": "#c8102e"}},
+      "encoding": {
+        "tooltip": [
+          {"field": "date", "type": "temporal", "format": "%B %Y", "title": "Month"},
+          {"field": "share", "title": "EV share (%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"d": "2025-12-31", "label": "Tax break ends"}]},
+      "transform": [],
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": null}},
+        {"mark": {"type": "text", "align": "right", "dx": -4, "dy": 10, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": {"value": 0}, "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
