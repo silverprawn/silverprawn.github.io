@@ -1,0 +1,50 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "New electric car registrations by brand, Malaysia, 2023–2026",
+    "subtitle": ["Monthly count. Seven largest EV brands since 2025, all others grouped. Click a brand in the legend to highlight it.",
+                 "Source: JPJ car registration transactions via data.gov.my (about 4 million rows, 2022–2026, collapsed in Python)"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 360,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "data": {"url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/project_ev_brands.csv",
+           "format": {"parse": {"month": "date"}}},
+  "transform": [
+    {"filter": "datum.month >= datetime(2023, 0, 1)"},
+    {"calculate": "indexof(['Proton','BYD','Tesla','Chery','Zeekr','Leapmotor','Xpeng','Other'], datum.brand)", "as": "order"}
+  ],
+  "layer": [
+    {
+      "params": [{"name": "pick", "select": {"type": "point", "fields": ["brand"]}, "bind": "legend"}],
+      "mark": {"type": "bar", "width": {"band": 0.85}},
+      "encoding": {
+        "x": {"field": "month", "type": "temporal", "timeUnit": "yearmonth", "title": null,
+              "axis": {"format": "%b %y", "labelAngle": -45, "grid": false, "tickCount": 16}},
+        "y": {"field": "registrations", "type": "quantitative", "aggregate": "sum", "stack": "zero",
+              "title": "New electric cars", "axis": {"gridColor": "#eeeeee", "format": ",.0f"}},
+        "color": {"field": "brand", "type": "nominal", "title": "Brand (click to highlight)",
+                  "scale": {"domain": ["Proton", "BYD", "Tesla", "Chery", "Zeekr", "Leapmotor", "Xpeng", "Other"],
+                            "range": ["#c8102e", "#1f4e9c", "#555555", "#e9a23b", "#2a9d8f", "#8e6bbf", "#7fb3d5", "#cccccc"]},
+                  "legend": {"orient": "top-left", "columns": 4}},
+        "order": {"field": "order", "type": "quantitative", "sort": "ascending"},
+        "opacity": {"condition": {"param": "pick", "value": 1}, "value": 0.2},
+        "tooltip": [
+          {"field": "month", "type": "temporal", "timeUnit": "yearmonth", "format": "%B %Y", "title": "Month"},
+          {"field": "brand", "title": "Brand"},
+          {"field": "registrations", "aggregate": "sum", "title": "New electric cars", "format": ","}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"d": "2025-12-31", "label": "Tax break on imported EVs ends"}]},
+      "transform": [],
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}}},
+        {"mark": {"type": "text", "align": "left", "dx": 4, "dy": 10, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": {"value": 0}, "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
