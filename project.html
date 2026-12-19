@@ -34,6 +34,7 @@
   <p>The second, published by the Ministry of Finance, reports weekly retail prices for RON95, RON97 and diesel (<code>fuelprice</code>).</p>
   <p>I retrieve both datasets through the <a href="https://developer.data.gov.my/static-api/data-catalogue">data.gov.my API</a>, specifying the dataset ID and, where relevant, filtering for cars using <code>car@type</code>. My Google Colab notebook, linked below, calculates the monthly share of registrations by fuel type and saves the results as a CSV file in this repository. The charts can therefore be updated by rerunning the notebook, while the fuel price chart draws directly from the API.</p>
   <p>Notebook: <a href="https://colab.research.google.com/drive/1adqmETN4i8a6lpHFwFVHnXYy0N1aMNCX?usp=sharing">Google Colab data pipeline</a></p>
+    <p>Code and data: <a href="https://github.com/silverprawn/silverprawn.github.io">GitHub repository</a></p>
   <p>There are two limitations. First, registration dates may differ from purchase dates, particularly around the expiry of the tax exemption. Second, the standard RON95 price series reflects unsubsidised prices from 30 September 2025 and may therefore overstate the petrol costs faced by eligible Malaysians.</p>
 
   <h2>Findings</h2>
