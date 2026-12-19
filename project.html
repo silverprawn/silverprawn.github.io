@@ -23,11 +23,18 @@
   <h1>PROJECT TITLE HERE</h1>
   <p><a href="index.html">Home</a> · <a href="portfolio.html">Portfolio</a></p>
 
-  <h2>Aims</h2>
-  <p>WRITE HERE</p>
+    <h2>Aims</h2>
+  <p>Between 2022 and 2025, Malaysia waived import and excise duties on fully imported electric vehicles (EVs) to encourage their adoption. The exemption ended on 31 December 2025, just three months after the government introduced BUDI95, a targeted petrol subsidy that reduced the price of RON95 from RM2.05 to RM1.99 per litre for eligible Malaysians.</p>
+  <p><strong>How attractive are EVs to Malaysian car buyers when petrol remains relatively cheap?</strong></p>
+  <p>Using monthly vehicle registration data, I examine whether the share of EVs among newly registered cars increased during the tax exemption and declined after it expired. I also explore whether fuel prices help explain EV uptake beyond its longer-term trend. The findings could inform how Malaysia encourages EV adoption while continuing to subsidise petrol.</p>
 
   <h2>Data</h2>
-  <p>WRITE HERE</p>
+  <p>I use two publicly available datasets from <a href="https://data.gov.my">data.gov.my</a>, Malaysia’s official open data portal.</p>
+  <p>The first, published by the Road Transport Department (JPJ), provides monthly vehicle registrations by vehicle and fuel type (<code>registrations_type_fuel</code>) from January 2000 to November 2026. As all vehicles must be registered before they can be driven on public roads, the dataset provides comprehensive administrative records of vehicle registrations.</p>
+  <p>The second, published by the Ministry of Finance, reports weekly retail prices for RON95, RON97 and diesel (<code>fuelprice</code>).</p>
+  <p>I retrieve both datasets through the <a href="https://developer.data.gov.my/static-api/data-catalogue">data.gov.my API</a>, specifying the dataset ID and, where relevant, filtering for cars using <code>car@type</code>. My Google Colab notebook, linked below, calculates the monthly share of registrations by fuel type and saves the results as a CSV file in this repository. The charts can therefore be updated by rerunning the notebook, while the fuel price chart draws directly from the API.</p>
+  <p>Notebook: <a href="https://colab.research.google.com/drive/1adqmETN4i8a6lpHFwFVHnXYy0N1aMNCX?usp=sharing">Google Colab data pipeline</a></p>
+  <p>There are two limitations. First, registration dates may differ from purchase dates, particularly around the expiry of the tax exemption. Second, the standard RON95 price series reflects unsubsidised prices from 30 September 2025 and may therefore overstate the petrol costs faced by eligible Malaysians.</p>
 
   <h2>Findings</h2>
   <div id="p1"></div>
