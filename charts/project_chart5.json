@@ -37,7 +37,7 @@
       }
     },
     {
-      "data": {"values": [{"d": "2025-12-31", "label": "Tax break on imported EVs ends"}]},
+      "data": {"values": [{"d": "2025-12-31", "label": "Tax break ends"}]},
       "transform": [],
       "layer": [
         {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#333"},
