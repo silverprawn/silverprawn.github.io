@@ -1,0 +1,55 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Actual electric car share against a machine learning prediction",
+    "subtitle": ["Linear regression (sklearn) on a time trend, RON95 price paid, RON97 price and a December dummy, standardised, trained on 2018–2024.",
+                 "Shaded: 2025–2026 test period the model never saw. Test error 3.81 points vs 5.69 for a simple average. Source: JPJ and Ministry of Finance via data.gov.my"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 340,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "data": {"url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/project_ml_results.csv",
+           "format": {"parse": {"month": "date"}}},
+  "layer": [
+    {
+      "data": {"values": [{"start": "2025-01-01", "end": "2026-12-01"}]},
+      "mark": {"type": "rect", "color": "#f2f2f2"},
+      "encoding": {"x": {"field": "start", "type": "temporal"}, "x2": {"field": "end"}}
+    },
+    {
+      "transform": [
+        {"fold": ["share", "predicted"], "as": ["series", "value"]},
+        {"calculate": "datum.series == 'share' ? 'Actual' : 'Model prediction'", "as": "series"}
+      ],
+      "params": [{"name": "pick", "select": {"type": "point", "fields": ["series"]}, "bind": "legend"}],
+      "mark": {"type": "line", "strokeWidth": 2.3},
+      "encoding": {
+        "x": {"field": "month", "type": "temporal", "title": null,
+              "axis": {"format": "%Y", "tickCount": "year", "grid": false}},
+        "y": {"field": "value", "type": "quantitative", "title": "Electric share of new cars (%)",
+              "axis": {"gridColor": "#eeeeee"}},
+        "color": {"field": "series", "type": "nominal", "title": "Click to highlight",
+                  "scale": {"domain": ["Actual", "Model prediction"], "range": ["#c8102e", "#777777"]},
+                  "legend": {"orient": "top-left", "direction": "vertical"}},
+        "strokeDash": {"field": "series", "type": "nominal",
+                       "scale": {"domain": ["Actual", "Model prediction"], "range": [[1, 0], [6, 4]]}, "legend": null},
+        "opacity": {"condition": {"param": "pick", "value": 1}, "value": 0.15},
+        "tooltip": [
+          {"field": "month", "type": "temporal", "format": "%B %Y", "title": "Month"},
+          {"field": "series", "title": "Series"},
+          {"field": "value", "title": "EV share (%)", "format": ".1f"},
+          {"field": "period", "title": "Period"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"d": "2025-01-01", "label": "Test period starts"}]},
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}}},
+        {"mark": {"type": "text", "align": "left", "dx": 4, "dy": 10, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": {"value": 0}, "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
