@@ -1,0 +1,54 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Petrol and diesel retail prices, Malaysia, 2021–2026",
+    "subtitle": ["Ringgit per litre, weekly. Live data from the data.gov.my API. Click the legend to highlight a fuel.",
+                 "Source: Ministry of Finance via data.gov.my, dataset fuelprice"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 360,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "data": {
+    "url": "https://api.data.gov.my/data-catalogue?id=fuelprice&filter=level@series_type",
+    "format": {"type": "json", "parse": {"date": "date"}}
+  },
+  "transform": [
+    {"filter": "year(datum.date) >= 2021"},
+    {"fold": ["ron95_budi95", "ron95", "ron97", "diesel"], "as": ["code", "price"]},
+    {"filter": "isValid(datum.price) && datum.price > 0"},
+    {"calculate": "{'ron95_budi95': 'RON95 subsidised (BUDI95, citizens)', 'ron95': 'RON95 standard (unsubsidised from 30 Sep 2025)', 'ron97': 'RON97', 'diesel': 'Diesel (Peninsular)'}[datum.code]", "as": "fuel"}
+  ],
+  "layer": [
+    {
+      "params": [{"name": "pick", "select": {"type": "point", "fields": ["fuel"]}, "bind": "legend"}],
+      "mark": {"type": "line", "strokeWidth": 2.2, "interpolate": "step-after"},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "title": null,
+              "axis": {"format": "%Y", "tickCount": "year", "grid": false}},
+        "y": {"field": "price", "type": "quantitative", "title": "RM per litre",
+              "axis": {"gridColor": "#eeeeee"}},
+        "color": {"field": "fuel", "type": "nominal", "title": "Click to highlight",
+                  "sort": ["RON95 subsidised (BUDI95, citizens)", "RON95 standard (unsubsidised from 30 Sep 2025)", "RON97", "Diesel (Peninsular)"],
+                  "scale": {"domain": ["RON95 subsidised (BUDI95, citizens)", "RON95 standard (unsubsidised from 30 Sep 2025)", "RON97", "Diesel (Peninsular)"],
+                            "range": ["#2a9d8f", "#c8102e", "#1f4e9c", "#888888"]},
+                  "legend": {"orient": "top-left", "direction": "vertical", "labelLimit": 320}},
+        "opacity": {"condition": {"param": "pick", "value": 1}, "value": 0.15},
+        "tooltip": [
+          {"field": "date", "type": "temporal", "format": "%d %b %Y", "title": "Week from"},
+          {"field": "fuel", "title": "Fuel"},
+          {"field": "price", "title": "RM per litre", "format": ".2f"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"d": "2025-09-30", "label": "BUDI95 starts"}]},
+      "transform": [],
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#555"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}}},
+        {"mark": {"type": "text", "align": "right", "dx": -4, "dy": 10, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": {"value": 0}, "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
