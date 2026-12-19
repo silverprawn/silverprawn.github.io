@@ -1,0 +1,47 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Monthly new electric car registrations, Malaysia, 2024–2026",
+    "subtitle": ["Number of new electric cars registered each month. Darker bars: the last three months before the EV import tax break ended.",
+                 "Source: Road Transport Department (JPJ) via data.gov.my API, dataset registrations_type_fuel"],
+    "anchor": "start", "fontSize": 16, "subtitleFontSize": 11, "subtitleColor": "#555"
+  },
+  "width": 820, "height": 340,
+  "config": {"view": {"stroke": null}, "axis": {"labelFontSize": 11, "titleFontSize": 12}},
+  "data": {"url": "https://raw.githubusercontent.com/silverprawn/silverprawn.github.io/main/project_ev_share.csv",
+           "format": {"parse": {"date": "date"}}},
+  "transform": [
+    {"filter": "datum.fuel == 'Electric' && year(datum.date) >= 2024"},
+    {"calculate": "round(datum.share * datum.total_cars / 100)", "as": "ev_cars"},
+    {"calculate": "year(datum.date) == 2025 && month(datum.date) >= 9 ? 'Final months of tax break (Oct to Dec 2025)' : 'Other months'", "as": "period"}
+  ],
+  "layer": [
+    {
+      "mark": {"type": "bar", "width": {"band": 0.8}},
+      "encoding": {
+        "x": {"field": "date", "type": "temporal", "timeUnit": "yearmonth", "title": null,
+              "axis": {"format": "%b %y", "labelAngle": -45, "grid": false}},
+        "y": {"field": "ev_cars", "type": "quantitative", "title": "New electric cars",
+              "axis": {"gridColor": "#eeeeee", "format": ",.0f"}},
+        "color": {"field": "period", "type": "nominal", "title": null,
+                  "scale": {"domain": ["Final months of tax break (Oct to Dec 2025)", "Other months"], "range": ["#c8102e", "#e8a7b1"]},
+                  "legend": {"orient": "top-left", "direction": "vertical", "labelLimit": 320}},
+        "tooltip": [
+          {"field": "date", "type": "temporal", "timeUnit": "yearmonth", "format": "%B %Y", "title": "Month"},
+          {"field": "ev_cars", "title": "New electric cars", "format": ","},
+          {"field": "share", "title": "Share of all new cars (%)", "format": ".1f"}
+        ]
+      }
+    },
+    {
+      "data": {"values": [{"d": "2025-12-31", "label": "Tax break ends"}]},
+      "transform": [],
+      "layer": [
+        {"mark": {"type": "rule", "strokeDash": [4, 3], "color": "#555"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}}},
+        {"mark": {"type": "text", "align": "left", "dx": 4, "dy": 10, "fontSize": 11, "color": "#333"},
+         "encoding": {"x": {"field": "d", "type": "temporal"}, "y": {"value": 0}, "text": {"field": "label"}}}
+      ]
+    }
+  ]
+}
